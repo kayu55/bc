@@ -1,3 +1,4 @@
+cat > /usr/bin/backup <<'EOF'
 #!/bin/bash
 CHATID="6430177985"
 KEY="8513167222:AAFNPoZMfc-sXgNkcNMNpY_rXt7Q8KDxz9E"
@@ -70,3 +71,7 @@ echo "Silahkan copy Link dan restore di VPS baru"
 echo ""
 read -n 1 -s -r -p "   Press any key to back on menu"
 menu
+
+cd /usr/bin
+EOF
+chmod +x /usr/bin/backup

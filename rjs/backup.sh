@@ -1,4 +1,3 @@
-cat > /usr/bin/backup <<'EOF'
 #!/bin/bash
 CHATID="6430177985"
 KEY="8415717784:AAHCVMNY0cuYTE3I3LmppI2NxNZyRXI5Hms"
@@ -27,6 +26,10 @@ cp /etc/gshadow /root/backup/ &> /dev/null
 cp -r /var/lib/scrz-prem/ /root/backup/scrz-prem &> /dev/null
 cp -r /etc/xray /root/backup/xray &> /dev/null
 cp -r /etc/nginx /root/backup/nginx &> /dev/null
+cp -r /etc/haproxy /root/backup/haproxy &> /dev/null
+cp -r /etc/systemd/system/xray.service /root/backup/ &> /dev/null
+cp -r /etc/systemd/system/haproxy.service /root/backup/ &> /dev/null
+cp /etc/crontab /root/backup/ &> /dev/null
 cd /root
 zip -r $IP-$date.zip backup > /dev/null 2>&1
 rclone copy /root/$IP-$date.zip dr:backup/
@@ -71,7 +74,3 @@ echo "Silahkan copy Link dan restore di VPS baru"
 echo ""
 read -n 1 -s -r -p "   Press any key to back on menu"
 menu
-
-cd /usr/bin
-EOF
-chmod +x /usr/bin/backup

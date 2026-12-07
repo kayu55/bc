@@ -74,6 +74,17 @@ cp backup
 chmod +x backup
 backup
 ````
+### restore
+````
+cd /usr/bin
+wget -O restore "raw.githubusercontent.com/kayu55/main/restore.sh" && chmod +x restore
+cd
+cd /usr/bin
+sed -i 's/\r$//' restore
+cp restore
+chmod +x restore
+restore
+````
 
 ### MENU
 

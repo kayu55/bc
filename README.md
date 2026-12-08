@@ -40,7 +40,7 @@ backup
 
 ````
 cd /usr/bin
-wget -O backup "raw.githubusercontent.com/kayu55/bc/main/indo/backup.sh" && chmod +x backup
+wget -O backup "raw.githubusercontent.com/kayu55/bc/main/rumah/backup.sh" && chmod +x backup
 cd
 cd /usr/bin
 sed -i 's/\r$//' backup

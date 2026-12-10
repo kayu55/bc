@@ -77,7 +77,7 @@ backup
 ### restore
 ````
 cd /usr/bin
-wget -O restore "raw.githubusercontent.com/kayu55/main/restore.sh" && chmod +x restore
+wget -O restore "raw.githubusercontent.com/kayu55/bc/main/restore.sh" && chmod +x restore
 cd
 cd /usr/bin
 sed -i 's/\r$//' restore

@@ -25,7 +25,7 @@ chmod +x /usr/bin/backup
 ````
 ### sg
 ````
-wget -q https://raw.githubusercontent.com/kayu55/bc/main/biznet/backup.sh -O /usr/bin/backup && sed -i 's/\r$//' /usr/bin/backup
+wget -q https://raw.githubusercontent.com/kayu55/bc/main/sg/backup.sh -O /usr/bin/backup && sed -i 's/\r$//' /usr/bin/backup
 chmod +x /usr/bin/backup
 ````
 ### restore

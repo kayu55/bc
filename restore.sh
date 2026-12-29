@@ -8,8 +8,20 @@ echo "Fitur Ini Hanya Bisa Digunakan Sesuai Data Vps Dengan Autoscript Ini"
 echo "Silakan masukkan tautan ke file cadangan data vps Anda"
 echo ""
 read -rp "Link File: " -e url
+# === AUTO UBAH LINK DRIVE DADI DIRECT DOWNLOAD ===
+id=$(echo "$url" | grep -oP '(?<=/d/)[^/]+|(?<=id=)[^&]+')
+if [[ "$url" == *"drive.google.com"* && -n "$id" ]]; then
+  url="https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t"
+  echo "Link Drive terdeteksi, diubah dadi direct download..."
+fi
 wget -O backup.zip "$url"
-unzip -o backup.zip
+if ! unzip -o backup.zip; then
+  echo -e "${RED}Gagal unzip bos, link e salah / file dudu zip!${NC}"
+  rm -f backup.zip
+  read -n 1 -s -r -p "   Press any key to back on menu"
+  menu
+  exit 1
+fi
 rm -f backup.zip
 sleep 1
 echo "Start Restore"
@@ -34,7 +46,6 @@ cp /root/backup/crontab /etc/ &> /dev/null
 echo -e "$COLOR1│${NC}  [ ${GREEN}INFO${NC} ] • Fix Port String (\"20567\" -> 20567)..."
 sed -i 's/"port": "\(.*\)"/"port": \1/g' /etc/xray/config.json
 echo -e "$COLOR1│${NC}  [ ${GREEN}INFO${NC} ] • Auto Sync Fallback Xray Main <-> Port Asli..."
-# Ambil port asli soko urutan inbound: [0]=10085 [1]=8443 [2]=VlessWS [3]=VmessWS [4]=TrojanWS [5]=VlessGRPC [6]=VmessGRPC [7]=TrojanGRPC
 PORTS=($(grep '"port":' /etc/xray/config.json | grep -o '[0-9]*'))
 VLESS_WS=${PORTS[2]}
 VMESS_WS=${PORTS[3]}
